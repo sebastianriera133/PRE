@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8f2f1">
+
 <title>Esther | Christmas Edition</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 
 <style>
+
 :root {
   --wine: #944e60;
   --wine-dark: #713b4b;
@@ -127,20 +129,7 @@ p {
   transform: translateY(-2px);
 }
 
-.snow-decoration {
-  position: absolute;
-  color: #c6a9bb;
-  opacity: .45;
-  font-family: serif;
-  font-size: 25px;
-  pointer-events: none;
-}
-
-.snow-one { top: 13%; left: 12%; }
-.snow-two { top: 30%; right: 10%; }
-.snow-three { bottom: 15%; left: 17%; }
-
-/* FIRST SECTION */
+/* PORTADA */
 
 #home {
   background:
@@ -163,7 +152,20 @@ p {
   color: #a58b98;
 }
 
-/* PERSONAL SECTION */
+.snow-decoration {
+  position: absolute;
+  color: #c6a9bb;
+  opacity: .45;
+  font-family: serif;
+  font-size: 25px;
+  pointer-events: none;
+}
+
+.snow-one { top: 13%; left: 12%; }
+.snow-two { top: 30%; right: 10%; }
+.snow-three { bottom: 15%; left: 17%; }
+
+/* SECCION PERSONAL */
 
 #personal {
   background: var(--white);
@@ -197,7 +199,7 @@ p {
   color: var(--wine);
 }
 
-/* PAPOI SECTION */
+/* PAPOI */
 
 #papoi {
   background:
@@ -221,13 +223,14 @@ p {
 
 .papoi-minion {
   width: 125px;
+  max-width: 45%;
   height: auto;
   display: block;
   margin: 20px auto 0;
   filter: drop-shadow(0 8px 12px rgba(70,40,40,.12));
 }
 
-/* CHRISTMAS LETTER */
+/* CARTA NAVIDEÑA */
 
 #christmas {
   background:
@@ -257,6 +260,8 @@ p {
   margin-top: 24px;
 }
 
+/* POSDATA */
+
 .postscript {
   margin-top: 25px;
   padding: 18px 15px;
@@ -269,6 +274,7 @@ p {
 .postscript p {
   color: var(--wine-dark);
   font-size: 13px;
+  margin: 0;
 }
 
 .postscript strong {
@@ -276,7 +282,34 @@ p {
   font-size: 17px;
 }
 
-/* BUTTON INTERACTION */
+/* CAPTURA WHATSAPP */
+
+.chat-memory {
+  margin-top: 24px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #eadbe0;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(100,60,75,.08);
+}
+
+.chat-memory img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.chat-caption {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: #987383;
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* BOTONES */
 
 .no-interaction {
   margin-top: 35px;
@@ -331,7 +364,7 @@ p {
   padding: 0 10px;
 }
 
-/* MUSIC */
+/* MUSICA */
 
 .music-control {
   position: fixed;
@@ -349,7 +382,7 @@ p {
   cursor: pointer;
 }
 
-/* FALLING IMAGES */
+/* MINIONS Y MATCHA CAYENDO */
 
 .floating-layer {
   position: fixed;
@@ -398,22 +431,25 @@ p {
   }
 }
 
-footer {
-  font-size: 9px;
-  color: #b29ba7;
-  letter-spacing: 2px;
-  margin-top: 35px;
-}
+/* ANIMACIONES GENERALES */
 
 @keyframes fadeIn {
   from {
     opacity: 0;
     transform: translateY(15px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+footer {
+  font-size: 9px;
+  color: #b29ba7;
+  letter-spacing: 2px;
+  margin-top: 35px;
 }
 
 @media (max-width: 380px) {
@@ -436,15 +472,16 @@ footer {
     display: none;
   }
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- FLOATING ANIMATION -->
+<!-- CAPA DE ANIMACIONES -->
 <div class="floating-layer" id="floatingLayer"></div>
 
-<!-- BACKGROUND MUSIC -->
+<!-- MUSICA DE FONDO -->
 <audio id="music" loop preload="none">
   <source src="instrumental.mp3" type="audio/mpeg">
 </audio>
@@ -455,7 +492,8 @@ footer {
   Activar música
 </button>
 
-<!-- SECTION 1 -->
+<!-- PAGINA 1: PORTADA -->
+
 <section id="home">
 
   <span class="snow-decoration snow-one">✧</span>
@@ -489,7 +527,8 @@ footer {
   </div>
 </section>
 
-<!-- SECTION 2 -->
+<!-- PAGINA 2: PERSONAL -->
+
 <section id="personal">
 
   <div class="container">
@@ -499,33 +538,45 @@ footer {
     <h2>Algunas cosas que hacen que seas vos.</h2>
 
     <div class="info-card">
+
       <div class="card-number">01 / MATCHA</div>
+
       <h3>Una buena taza de matcha</h3>
+
       <p>
         Espero que esta Navidad no te falte tu matcha
         favorito y que siempre encontrés motivos para
         disfrutar de las pequeñas cosas.
       </p>
+
     </div>
 
     <div class="info-card">
+
       <div class="card-number">02 / GYM</div>
+
       <h3>Disciplina y constancia</h3>
+
       <p>
         Que sigás cumpliendo tus metas, dentro y fuera
         del gimnasio. Aunque seguramente también
         necesitás descansar de vez en cuando.
       </p>
+
     </div>
 
     <div class="info-card">
+
       <div class="card-number">03 / FUTURA ABOGADA</div>
+
       <h3>La futura licenciada</h3>
+
       <p>
         Que todos esos esfuerzos en la carrera de Leyes
         te acerquen cada vez más a convertirte en la
         abogada que querés ser.
       </p>
+
     </div>
 
     <div class="separator"></div>
@@ -541,7 +592,8 @@ footer {
   </div>
 </section>
 
-<!-- SECTION 3 -->
+<!-- PAGINA 3: PAPOI -->
+
 <section id="papoi">
 
   <div class="container">
@@ -570,7 +622,8 @@ footer {
   </div>
 </section>
 
-<!-- SECTION 4 -->
+<!-- PAGINA 4: CARTA NAVIDEÑA -->
+
 <section id="christmas">
 
   <div class="container">
@@ -620,31 +673,55 @@ footer {
         — Shebas
       </div>
 
+      <!-- POSDATA -->
+
       <div class="postscript">
+
         <p>
           <strong>Posdata:</strong> La canción de fondo
           es la que vos me diste el 7 de agosto 😉
         </p>
+
+      </div>
+
+      <!-- CAPTURA DE WHATSAPP -->
+
+      <div class="chat-memory">
+
+        <img
+          src="conversacion.png"
+          alt="Recuerdo de nuestra conversación del 7 de agosto">
+
+        <p class="chat-caption">
+          Y algunas canciones terminan teniendo su propia historia.
+        </p>
+
       </div>
 
     </div>
 
-    <!-- YES / NO BUTTONS -->
+    <!-- BOTONES INTERACTIVOS -->
 
     <div class="no-interaction">
 
       <p>¿Te gustó esta pequeña sorpresa?</p>
 
-      <button class="yes-button"
+      <button
+        class="yes-button"
         id="yesButton"
         onclick="answerYes()">
+
         Sí, me gustó
+
       </button>
 
-      <button class="no-button"
+      <button
+        class="no-button"
         id="noButton"
         onclick="growNoButton()">
+
         NO
+
       </button>
 
       <p class="no-message" id="noMessage"></p>
@@ -660,25 +737,35 @@ footer {
 
 <script>
 
-/* MUSIC */
+/* ==========================
+   MUSICA
+========================== */
 
 const music = document.getElementById("music");
-const musicButton = document.getElementById("musicButton");
+
+const musicButton =
+  document.getElementById("musicButton");
 
 async function toggleMusic() {
 
   if (music.paused) {
 
     try {
+
       await music.play();
+
       musicButton.textContent = "Pausar música";
+
     } catch (error) {
+
       musicButton.textContent = "Audio no disponible";
+
     }
 
   } else {
 
     music.pause();
+
     musicButton.textContent = "Activar música";
 
   }
@@ -686,24 +773,35 @@ async function toggleMusic() {
 }
 
 
-/* NO BUTTON */
+/* ==========================
+   BOTON NO
+========================== */
 
 let noClicks = 0;
 
 const noMessages = [
+
   "¿Segura? Todavía falta una parte.",
+
   "Qué difícil es convencerte, Esther.",
+
   "Voy a interpretar ese NO como un todavía no.",
+
   "Está bien, te dejo pensarlo.",
+
   "Bueno, al menos lo intenté."
+
 ];
 
 function growNoButton() {
 
   noClicks++;
 
-  const button = document.getElementById("noButton");
-  const message = document.getElementById("noMessage");
+  const button =
+    document.getElementById("noButton");
+
+  const message =
+    document.getElementById("noMessage");
 
   const scale = Math.min(
     1 + noClicks * 0.15,
@@ -721,6 +819,11 @@ function growNoButton() {
 
 }
 
+
+/* ==========================
+   BOTON SI
+========================== */
+
 function answerYes() {
 
   document.getElementById("noMessage").textContent =
@@ -732,7 +835,9 @@ function answerYes() {
 }
 
 
-/* FALLING MINIONS AND MATCHA */
+/* ==========================
+   MINIONS Y MATCHA CAYENDO
+========================== */
 
 const floatingLayer =
   document.getElementById("floatingLayer");
@@ -750,16 +855,25 @@ function createFallingItem() {
   item.className = "falling-item";
 
   if (isMinion) {
+
     item.src = "minion.png";
+
     item.alt = "";
+
     item.classList.add("falling-minion");
+
   } else {
+
     item.src = "matcha.png";
+
     item.alt = "";
+
     item.classList.add("falling-matcha");
+
   }
 
-  item.style.left = Math.random() * 94 + "%";
+  item.style.left =
+    Math.random() * 94 + "%";
 
   item.style.animationDuration =
     (7 + Math.random() * 5) + "s";
@@ -767,13 +881,17 @@ function createFallingItem() {
   floatingLayer.appendChild(item);
 
   setTimeout(() => {
+
     item.remove();
+
   }, 13000);
 
 }
 
+// Primera aparición
 createFallingItem();
 
+// Apariciones posteriores
 setInterval(createFallingItem, 1700);
 
 </script>
