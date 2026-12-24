@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f2f1">
+
+<title>Esther | Christmas Edition</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+
+:root {
+  --wine: #944e60;
+  --wine-dark: #713b4b;
+  --pink: #d8a8b9;
+  --pink-light: #f1dfe5;
+  --lavender: #c9b9dc;
+  --cream: #f8f2f1;
+  --white: #fffdfc;
+  --green: #405c50;
+  --text: #77666d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 65px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--wine);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(48px, 13vw, 66px);
+  font-style: italic;
+  color: var(--wine);
+  margin-bottom: 22px;
+}
+
+h2 {
+  color: var(--wine-dark);
+  font-size: clamp(27px, 7vw, 35px);
+  line-height: 1.35;
+  margin-bottom: 22px;
+}
+
+h3 {
+  color: var(--wine);
+  font-size: 24px;
+  font-style: italic;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--text);
+}
+
+.separator {
+  width: 45px;
+  height: 1px;
+  background: var(--pink);
+  margin: 25px auto;
+}
+
+.primary-button {
+  display: inline-block;
+  border: none;
+  background: var(--wine);
+  color: white;
+  padding: 15px 27px;
+  border-radius: 40px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 30px;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.primary-button:hover {
+  background: var(--wine-dark);
+  transform: translateY(-2px);
+}
+
+.secondary-button {
+  display: inline-block;
+  background: white;
+  color: var(--wine);
+  border: 1px solid #e6d5db;
+  padding: 13px 24px;
+  border-radius: 40px;
+  font-size: 12px;
+  text-decoration: none;
+  margin-top: 15px;
+}
+
+/* PAGE 1 */
+
+#home {
+  background:
+    radial-gradient(circle at 10% 15%, #ead9e6 0, transparent 25%),
+    radial-gradient(circle at 90% 80%, #e9d1d8 0, transparent 30%),
+    var(--cream);
+}
+
+.home-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 21px;
+  color: var(--wine-dark);
+}
+
+.small-note {
+  margin-top: 17px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #a58b98;
+}
+
+.snow-decoration {
+  position: absolute;
+  color: #c6a9bb;
+  opacity: .45;
+  font-family: serif;
+  font-size: 25px;
+}
+
+.snow-one { top: 13%; left: 12%; }
+.snow-two { top: 30%; right: 10%; }
+.snow-three { bottom: 15%; left: 17%; }
+
+/* PAGE 2 */
+
+#personal {
+  background: var(--white);
+}
+
+.info-card {
+  padding: 25px 20px;
+  background: #faf5f7;
+  border: 1px solid #eddee5;
+  border-radius: 18px;
+  margin-top: 20px;
+}
+
+.info-card p {
+  margin-top: 8px;
+}
+
+.card-number {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--wine);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.personal-ending {
+  margin-top: 28px;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--wine);
+}
+
+/* PAGE 3 */
+
+#papoi {
+  background:
+    radial-gradient(circle at 50% 50%, #eaddea, transparent 55%),
+    #f7f1f6;
+}
+
+.papoi {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(55px, 16vw, 85px);
+  font-style: italic;
+  color: var(--wine);
+  letter-spacing: 4px;
+  margin: 25px 0;
+}
+
+.papoi-note {
+  max-width: 310px;
+  margin: 0 auto;
+}
+
+/* PAGE 4 */
+
+#christmas {
+  background:
+    radial-gradient(circle at 80% 10%, #e7d8e3, transparent 32%),
+    linear-gradient(150deg, #faf5f5, #f1e7eb);
+}
+
+.letter {
+  text-align: left;
+  background: rgba(255,255,255,.82);
+  border: 1px solid #eadbe0;
+  border-radius: 18px;
+  padding: 30px 24px;
+  box-shadow: 0 12px 40px rgba(120,70,90,.06);
+}
+
+.letter p {
+  margin: 14px 0;
+}
+
+.letter-signature {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--wine);
+  text-align: right;
+  margin-top: 24px;
+}
+
+/* PAGE 5 */
+
+#form-section {
+  background: #f8f2f1;
+}
+
+.form-card {
+  background: white;
+  border: 1px solid #eadbe0;
+  border-radius: 20px;
+  padding: 27px 20px;
+  margin-top: 25px;
+}
+
+.form-placeholder {
+  background: #faf5f7;
+  border-radius: 12px;
+  padding: 20px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #967d8b;
+  margin-top: 18px;
+}
+
+.music-control {
+  position: fixed;
+  z-index: 10;
+  bottom: 16px;
+  right: 16px;
+  border: 1px solid #e8d8df;
+  border-radius: 30px;
+  padding: 11px 15px;
+  background: rgba(255,253,252,.94);
+  color: var(--wine);
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 5px 20px rgba(80,40,60,.08);
+}
+
+footer {
+  font-size: 9px;
+  color: #b29ba7;
+  letter-spacing: 2px;
+  margin-top: 35px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container {
+  animation: fadeIn .9s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPTIONAL BACKGROUND MUSIC -->
+<audio id="music" loop preload="none">
+  <source src="instrumental.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-control" onclick="toggleMusic()" id="musicButton">
+  Activar música
+</button>
+
+<!-- SECTION 1: WELCOME -->
+<section id="home">
+
+  <span class="snow-decoration snow-one">✧</span>
+  <span class="snow-decoration snow-two">❄</span>
+  <span class="snow-decoration snow-three">✧</span>
+
+  <div class="container">
+
+    <div class="eyebrow">Christmas Edition</div>
+
+    <h1>Esther</h1>
+
+    <div class="separator"></div>
+
+    <h2>
+      Merry Christmas
+    </h2>
+
+    <p class="home-subtitle">
+      Tengo algo pequeño para vos...
+    </p>
+
+    <p class="small-note">
+      Espero que te guste esta sorpresa.
+    </p>
+
+    <a href="#personal" class="primary-button">
+      Abrir mi regalo
+    </a>
+
+    <footer>
+      MADE WITH A LITTLE INTENTION
+    </footer>
+
+  </div>
+</section>
+
+<!-- SECTION 2: PERSONAL MESSAGE -->
+<section id="personal">
+
+  <div class="container">
+
+    <div class="eyebrow">Para Esther</div>
+
+    <h2>
+      Algunas cosas que hacen que seas vos.
+    </h2>
+
+    <div class="info-card">
+      <div class="card-number">01 / MATCHA</div>
+      <h3>Una buena taza de matcha</h3>
+      <p>
+        Espero que esta Navidad no te falte tu matcha
+        favorito y que siempre encontrés motivos para
+        disfrutar de las pequeñas cosas.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <div class="card-number">02 / GYM</div>
+      <h3>Disciplina y constancia</h3>
+      <p>
+        Que sigás cumpliendo tus metas, dentro y fuera
+        del gimnasio. Aunque seguramente también
+        necesitás descansar de vez en cuando.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <div class="card-number">03 / FUTURA ABOGADA</div>
+      <h3>La futura licenciada</h3>
+      <p>
+        Que todos esos esfuerzos en la carrera de Leyes
+        te acerquen cada vez más a convertirte en la
+        abogada que querés ser.
+      </p>
+    </div>
+
+    <div class="separator"></div>
+
+    <p class="personal-ending">
+      Y que nunca te falten razones para sonreír.
+    </p>
+
+    <a href="#papoi" class="primary-button">
+      Continuar
+    </a>
+
+  </div>
+</section>
+
+<!-- SECTION 3: MINIONS REFERENCE -->
+<section id="papoi">
+
+  <div class="container">
+
+    <div class="eyebrow">Una pequeña pausa</div>
+
+    <h2>
+      Antes de continuar...
+    </h2>
+
+    <div class="papoi">
+      PAPOI
+    </div>
+
+    <p class="papoi-note">
+      No todo en esta página tiene que ser serio.
+      También hay espacio para recordar algunas
+      de nuestras referencias favoritas.
+    </p>
+
+    <a href="#christmas" class="primary-button">
+      Ahora sí, continuar
+    </a>
+
+  </div>
+</section>
+
+<!-- SECTION 4: CHRISTMAS LETTER -->
+<section id="christmas">
+
+  <div class="container">
+
+    <div class="eyebrow">Un mensaje de Navidad</div>
+
+    <h2>
+      Para alguien especial
+    </h2>
+
+    <div class="letter">
+
+      <p>
+        Esther,
+      </p>
+
+      <p>
+        Quería aprovechar esta Navidad para desearte
+        cosas bonitas. Espero que podás disfrutar
+        estos días, compartir con las personas que
+        querés y cerrar el año con muchos motivos
+        para sentirte orgullosa.
+      </p>
+
+      <p>
+        Sé que entre la universidad, el gimnasio,
+        tus planes y todo lo demás, siempre hay
+        muchas cosas ocupando tu tiempo.
+      </p>
+
+      <p>
+        Pero también espero que el próximo año
+        nos regale la oportunidad de compartir
+        algunos momentos, salir, reírnos y dejar
+        de acumular tantos intentos fallidos.
+      </p>
+
+      <p>
+        No hay semana que no te tenga en mente.
+        Creo que todavía estamos a tiempo de
+        hacer muchas cosas bonitas mientras
+        seguimos con nuestra vida universitaria.
+      </p>
+
+      <p>
+        Te deseo una Navidad muy bonita y un
+        año nuevo lleno de oportunidades.
+      </p>
+
+      <div class="letter-signature">
+        — Shebas
+      </div>
+
+    </div>
+
+    <a href="#form-section" class="primary-button">
+      Tengo algo para vos
+    </a>
+
+  </div>
+</section>
+
+<!-- SECTION 5: GOOGLE FORM -->
+<section id="form-section">
+
+  <div class="container">
+
+    <div class="eyebrow">Una última cosita</div>
+
+    <h2>
+      Ahora quiero saber algo...
+    </h2>
+
+    <p>
+      Porque esta Navidad también me gustaría
+      conocer tus respuestas.
+    </p>
+
+    <div class="form-card">
+
+      <h3>
+        Un pequeño formulario
+      </h3>
+
+      <p>
+        Preparé unas preguntas para vos.
+        Prometo que no es un examen de Derecho.
+      </p>
+
+      <div class="form-placeholder">
+        El formulario estará disponible
+        cuando terminemos de configurarlo.
+      </div>
+
+      <!-- REPLACE THIS LINK WITH YOUR GOOGLE FORM LINK -->
+      <a
+        href="#"
+        class="primary-button"
+        id="googleFormButton"
+        target="_blank"
+        rel="noopener noreferrer">
+        Responder formulario
+      </a>
+
+    </div>
+
+    <footer>
+      END OF CHRISTMAS EDITION
+    </footer>
+
+  </div>
+</section>
+
+<script>
+
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
+
+async function toggleMusic() {
+
+  if (music.paused) {
+
+    try {
+      await music.play();
+      musicButton.textContent = "Pausar música";
+    } catch (error) {
+      musicButton.textContent = "Audio no disponible";
+    }
+
+  } else {
+
+    music.pause();
+    musicButton.textContent = "Activar música";
+
+  }
+
+}
+
+// Replace this value after creating the Google Form.
+const GOOGLE_FORM_URL = "";
+
+const formButton = document.getElementById("googleFormButton");
+
+formButton.addEventListener("click", function(event) {
+
+  if (!GOOGLE_FORM_URL) {
+    event.preventDefault();
+    alert("El formulario todavía está en preparación.");
+    return;
+  }
+
+  formButton.href = GOOGLE_FORM_URL;
+
+});
+
+</script>
+
+</body>
+</html>
