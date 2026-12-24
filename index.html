@@ -213,7 +213,7 @@ p {
   font-style: italic;
   color: var(--wine);
   letter-spacing: 4px;
-  margin: 25px 0;
+  margin: 25px 0 12px;
 }
 
 .papoi-note {
@@ -364,6 +364,29 @@ p {
   padding: 0 10px;
 }
 
+/* MENSAJE FINAL */
+
+.final-message {
+  margin-top: 45px;
+  padding: 30px 15px 15px;
+  border-top: 1px solid #e6cbd5;
+  text-align: center;
+}
+
+.final-message p {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--wine-dark);
+  line-height: 1.5;
+}
+
+.final-message h3 {
+  margin-top: 12px;
+  margin-bottom: 0;
+  font-size: 32px;
+  color: var(--wine);
+}
+
 /* MUSICA */
 
 .music-control {
@@ -431,7 +454,7 @@ p {
   }
 }
 
-/* ANIMACIONES GENERALES */
+/* ANIMACIONES */
 
 @keyframes fadeIn {
   from {
@@ -443,13 +466,6 @@ p {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-footer {
-  font-size: 9px;
-  color: #b29ba7;
-  letter-spacing: 2px;
-  margin-top: 35px;
 }
 
 @media (max-width: 380px) {
@@ -481,7 +497,7 @@ footer {
 <!-- CAPA DE ANIMACIONES -->
 <div class="floating-layer" id="floatingLayer"></div>
 
-<!-- MUSICA DE FONDO -->
+<!-- MUSICA -->
 <audio id="music" loop preload="none">
   <source src="instrumental.mp3" type="audio/mpeg">
 </audio>
@@ -521,8 +537,6 @@ footer {
     <a href="#personal" class="primary-button">
       Abrir mi regalo
     </a>
-
-    <footer>MADE WITH A LITTLE INTENTION</footer>
 
   </div>
 </section>
@@ -605,6 +619,10 @@ footer {
     <div class="papoi">PAPOI</div>
 
     <p class="papoi-note">
+      También el carterazo que me pegabas todos los días.
+    </p>
+
+    <p class="papoi-note" style="margin-top: 12px;">
       No todo en esta página tiene que ser serio.
       También hay espacio para recordar algunas
       de nuestras referencias favoritas.
@@ -684,7 +702,7 @@ footer {
 
       </div>
 
-      <!-- CAPTURA DE WHATSAPP -->
+      <!-- CAPTURA WHATSAPP -->
 
       <div class="chat-memory">
 
@@ -728,9 +746,17 @@ footer {
 
     </div>
 
-    <footer>
-      END OF CHRISTMAS EDITION
-    </footer>
+    <!-- DESPEDIDA FINAL -->
+
+    <div class="final-message">
+
+      <p>
+        Nos vemos el otro año, dramatic.
+      </p>
+
+      <h3>Love u.</h3>
+
+    </div>
 
   </div>
 </section>
